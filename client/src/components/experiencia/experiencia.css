@@ -1,0 +1,81 @@
+.exp__timeline {
+  position: relative;
+  border-left: 2px solid var(--border);
+  margin-left: 0.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.exp__item {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.exp__item::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 0.35rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 3px solid var(--bg-soft);
+}
+
+.exp__item:first-child::before { background: var(--color-accent); }
+
+.exp__periodo {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+.exp__cargo { font-size: 1.15rem; font-weight: 700; }
+
+.exp__empresa { font-weight: 500; color: var(--color-muted); }
+
+.exp__texto {
+  font-weight: 300;
+  color: var(--color-muted);
+  max-width: 46rem;
+  margin-top: 0.3rem;
+}
+
+.exp__empresa-projetos { margin-top: 3.5rem; }
+
+.exp__subtitulo { font-size: 1.4rem; font-weight: 700; }
+
+.exp__aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin: 0.4rem 0 1.5rem;
+}
+
+.exp__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.1rem;
+}
+
+.exp__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.exp__card-titulo { font-size: 1.02rem; font-weight: 700; }
+
+.exp__card-texto {
+  font-size: 0.93rem;
+  font-weight: 300;
+  color: var(--color-muted);
+  flex: 1;
+}

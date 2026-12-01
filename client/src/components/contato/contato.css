@@ -1,185 +1,63 @@
-.contato{
-    display: flex;
-    justify-content: center;
-    height: 40em;
+.contato__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
 }
 
-/*Forms Contato*/
+.contato__intro .section__title { margin-bottom: 1rem; }
 
-.contato__form{
-    width: 20em;
-    height: 34em;
-    padding: 3em;
+.contato__texto {
+  font-weight: 300;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
 }
 
-.contato__forms-input{
-    display: flex;
-    flex-direction: column;
-    
+.contato__canais {
+  display: grid;
+  gap: 0.9rem;
 }
 
-.contato__info{
-    margin: 2em 0em;
-}
-.contato__info span{
-    font-weight: 700;
-    font-style: normal;
-    font-size: 1em;
-    padding-right: 0.4em;
-
-}
-
-.contato__info a{
-    text-decoration: none;
-    color: var(--color-primary);
-    padding: 0.1em;
+.contato__card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--color-primary);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
-.contato__info a:hover{
-    color: var(--color-secondary);
-    border-bottom: 2px solid var(--color-secondary);
+.contato__card:hover {
+  border-color: var(--color-secondary);
+  transform: translateX(4px);
+  box-shadow: var(--shadow);
 }
 
-.contato__forms-text{
-    margin-top: 3em;
-}
-.contato__forms-text,.contato__forms-email{
-    border: none;
-    border-radius: 0.3em;
-    margin-bottom: 1em;
-    height: 3em;
-    width: 23em;
-    filter: drop-shadow(0px 5px 2px #4D5359);
-    outline: 0;
-}
-
-.contato__forms-textarea{
-    border: none;
-    border-radius: 0.3em;
-    margin-bottom: 1em;
-    height: 20em;
-    max-height: 20em;
-    max-width: 21.3em;
-    width:  21.3em;
-    filter: drop-shadow(0px 5px 2px #4D5359);
-    outline: 0;
-    padding: 0.6em 1em;
-    font-family: "Ubuntu", sans-serif;
-}
-.contato__forms-text::placeholder,.contato__forms-email::placeholder,.contato__forms-textarea::placeholder{
-    color: #AAB2B9;
-    font-family: "Ubuntu", sans-serif;
+.contato__icone {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.6rem;
+  background: var(--bg-secondary);
+  color: var(--color-white);
+  font-size: 1.3rem;
+  flex-shrink: 0;
 }
 
-.contato__forms-button{
-    background-color: var(--color-secondary);
-    border: none;
-    font-size: 1em;
-    height: 2.5em;
-    width: 10em;
-    border-radius: 0.3em;
-    justify-content: end;
+.contato__card strong { display: block; }
+
+.contato__valor {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  word-break: break-all;
 }
 
-
-/*Redes Sociais*/
-
-.contato__rede-sociais{
-    width: 30em;
-    height: 34em;
-    padding-top: 3em;
-}
-
-.icones{
-    margin-top: 1.5em;
-    display: flex;
-    align-items: center;
-}
-
-.icones img{
-    width: 2.5em;
-    margin-right: 1em;
-}
-
-.icones a {
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-.icones a:hover{
-    color: var(--color-secondary);
-    border-bottom: 3px solid var(--color-secondary);
-}
-
-
-/*Modelo Tables*/
-@media screen and (max-width: 1023px){
-
-    .contato{
-        display: flex;
-        justify-content: center;
-        height: 25em;     
-    }
-    
-    /*Forms Contato*/
-    
-    .contato__form{
-        width: 20em;
-        height: 22em;
-        padding: 2em;
-    }
-    .contato__info{
-        margin: 1em 0em;
-    }
-    .contato__info span{
-        font-size: 1em;
-    
-    }
-    
-    
-    
-    /*Redes Sociais*/
-    
-    .contato__rede-sociais{
-        width: 15em;
-        height: 23em;
-        padding-top: 1.9em;
-    }
-    
-   
-}
-
-/*Modelo Dispositivo Móvel*/
-@media screen and (max-width: 767px){
-    .contato{
-        display: flex;
-        justify-content: center;
-        flex-direction: column;
-        height: 30em;
-    }
-    
-    /*Forms Contato*/
-    
-    .contato__form{
-        width: 23em;
-        height: 30em;
-        margin-left: 2em;
-        padding: 0em;      
-    }    
-    .contato__info{
-        margin: 2em 0em;
-    }
-    
-    
-    /*Redes Sociais*/
-    
-    .contato__rede-sociais{
-        width: 23em;
-        height: 30em;
-        padding-top: 0em;
-        margin-left: 2em;
-    }
-
-   
-    
+@media (max-width: 760px) {
+  .contato__inner { grid-template-columns: 1fr; gap: 2rem; }
 }

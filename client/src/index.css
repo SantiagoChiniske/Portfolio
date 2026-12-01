@@ -1,24 +1,117 @@
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
-
-:root{
-
+:root {
   --bg-primary: #FFFCF8;
+  --bg-soft: #F6F0EA;
+  --bg-card: #FFFFFF;
   --bg-secondary: #312A28;
   --bg-secondary-hover: #504036;
-  --bg-card-projects: #FBFBFB;
 
   --color-primary: #1B1D1F;
+  --color-muted: #5E5550;
   --color-secondary: #8C7972;
+  --color-accent: #A30522;
   --color-white: #ffffff;
+  --border: rgba(49, 42, 40, 0.12);
 
-  font-family: "Ubuntu", sans-serif;
+  --radius: 0.9rem;
+  --shadow: 0 6px 24px rgba(49, 42, 40, 0.08);
+  --container: 72rem;
+
+  font-family: "Ubuntu", system-ui, sans-serif;
+  color: var(--color-primary);
 }
 
-body{
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
   background-color: var(--bg-primary);
+  line-height: 1.6;
 }
 
-.fade-in {
-  opacity: 0;
-  transform: translateY(50px);
+img { max-width: 100%; display: block; }
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
 }
+
+.section {
+  padding-block: 5rem;
+  scroll-margin-top: 4.5rem; /* compensa o header fixo */
+}
+
+.section--soft { background: var(--bg-soft); }
+
+.section__eyebrow {
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--color-secondary);
+}
+
+.section__title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 2.5rem;
+}
+
+.section__title::after {
+  content: ".";
+  color: var(--color-accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid var(--bg-secondary);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn--primary {
+  background: var(--bg-secondary);
+  color: var(--color-white);
+}
+.btn--primary:hover { background: var(--bg-secondary-hover); border-color: var(--bg-secondary-hover); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--bg-secondary);
+}
+.btn--ghost:hover { background: var(--bg-secondary); color: var(--color-white); }
+
+.btn--sm { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--color-muted);
+  border: 1px solid var(--border);
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* Animação de entrada (GSAP). O conteúdo continua visível se o JS falhar. */
+.reveal { will-change: transform, opacity; }

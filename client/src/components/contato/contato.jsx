@@ -1,60 +1,89 @@
-import "./contato.css"
-import Textlight from "../textlight/textlight"
-import TextBold from "../textbold/textbold"
-import ImgLinkedin from "../../assets/logo-linkedln.png"
-import ImgGitHub from "../../assets/logo-github.png"
+import { useState } from "react";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { HiMail, HiClipboardCopy, HiCheck } from "react-icons/hi";
+import { contato } from "../../data";
+import "./contato.css";
 
-function Contato (){
+const msgWhats = encodeURIComponent("Olá, Santiago! Vi seu portfólio e gostaria de conversar com você.");
 
-    return(
+const canais = [
+  {
+    nome: "E-mail",
+    valor: contato.email,
+    href: `mailto:${contato.email}?subject=${encodeURIComponent("Contato pelo portfólio")}`,
+    Icon: HiMail,
+  },
+  {
+    nome: "WhatsApp",
+    valor: contato.telefoneFormatado,
+    href: `https://wa.me/${contato.whatsapp}?text=${msgWhats}`,
+    Icon: FaWhatsapp,
+    externo: true,
+  },
+  {
+    nome: "LinkedIn",
+    valor: "/in/santiago-chiniske-pereira",
+    href: contato.linkedin,
+    Icon: FaLinkedin,
+    externo: true,
+  },
+  {
+    nome: "GitHub",
+    valor: "@SantiagoChiniske",
+    href: contato.github,
+    Icon: FaGithub,
+    externo: true,
+  },
+];
 
-    <section className="contato" id="contato">
-        <form className="contato__form" >
-            <Textlight nome="Entre em"/>
-            <TextBold nome="Contato" estilo="text__bold text__size-high"/>
+function Contato() {
+  const [copiado, setCopiado] = useState(false);
 
+  const copiarEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contato.email);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2000);
+    } catch {
+      window.location.href = `mailto:${contato.email}`;
+    }
+  };
 
-        <p className="contato__info">
-            <span >E-mail:</span><a href="mailto:santiagocpereira10@gmail.com?subject=Criação de sites">Santiagocpereira10@gmail.com</a><br /> <br />
-            <span >Telefone:</span><a href="https://wa.me/5541998487176?text=Ol%C3%A1%20!%20%20Gostei%20do%20seu%20perfil%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20ou%20entrar%20em%20contato%20contigo."> (41)998487176</a>
-        </p>
-
-        {/* 
-            <label htmlFor="" className="contato__forms-input">
-                <input type="text" placeholder="Insira seu nome" className="contato__forms-text" />
-                <input type="email" placeholder="Insira seu e-mail" className="contato__forms-email"/>
-                <textarea name="" id="" placeholder="Escreva oque voce precisa" className="contato__forms-textarea"></textarea>
-                <button className="contato__forms-button">Enviar</button>
-            </label>
-
-        */} 
-
-        </form>
-
-        <div className="contato__rede-sociais">
-            <Textlight nome="Redes"/>
-            <TextBold nome="Sociais" estilo="text__bold text__size-high"/>
-            
-            <div className="rede-sociais__icones">
-                <div className="icones">
-                    <img src={ImgLinkedin} alt="Icone do Linkedin" />
-                    <a href="https://www.linkedin.com/in/santiago-chiniske-pereira-1402b5212/">Linkedin</a>
-                </div>
-                <div className="icones">
-                    <img src={ImgGitHub} alt="Icone do GitHub" />
-                    <a href="https://github.com/SantiagoChiniske">GitHub</a>
-                </div>
-    
-            </div>
-
+  return (
+    <section className="section section--soft" id="contato">
+      <div className="container contato__inner">
+        <div className="contato__intro reveal">
+          <p className="section__eyebrow">Vamos conversar?</p>
+          <h2 className="section__title">Contato</h2>
+          <p className="contato__texto">
+            Estou aberto a vagas de desenvolvedor, projetos freelance de sistemas web e automações com
+            Python. Me chame pelo canal que preferir: costumo responder em até 1 dia útil.
+          </p>
+          <button type="button" className="btn btn--primary" onClick={copiarEmail} aria-live="polite">
+            {copiado ? <><HiCheck aria-hidden="true" /> E-mail copiado!</> : <><HiClipboardCopy aria-hidden="true" /> Copiar e-mail</>}
+          </button>
         </div>
-        
 
+        <ul className="contato__canais">
+          {canais.map(({ nome, valor, href, Icon, externo }) => (
+            <li key={nome} className="reveal">
+              <a
+                href={href}
+                className="contato__card"
+                {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <span className="contato__icone"><Icon aria-hidden="true" /></span>
+                <span>
+                  <strong>{nome}</strong>
+                  <span className="contato__valor">{valor}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
-
-    )
-
-    
+  );
 }
 
-export default Contato
+export default Contato;

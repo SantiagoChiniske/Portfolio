@@ -1,26 +1,65 @@
-import ImgLogo from "../../assets/logo.png"
-import "./header.css"
-import {Link} from 'react-scroll'
+import { useEffect, useState } from "react";
+import { HiMenu, HiX } from "react-icons/hi";
+import ImgLogo from "../../assets/logo.png";
+import "./header.css";
 
-function Header (){
+const links = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#tecnologias", label: "Tecnologias" },
+  { href: "#experiencia", label: "Experiência" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#contato", label: "Contato" },
+];
 
-    return(
-        <header className="header">
-            <span className="header__logo">
-                <img src={ImgLogo} alt="Logo </S>" className="header__logo-img"/>
-                <p className="header__logo-text">Santiago Chiniske Pereira</p>
-            </span>
+function Header() {
+  const [aberto, setAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
 
-            <nav className="header__nav">
-                <ul className="header__nav-ul">
-                    <li><Link to="sobre" smooth={true} offset={200} duration={500} className="header__nav-link">Sobre</Link></li>
-                    <li><Link to="projetos" smooth={true} offset={200} duration={500} className="header__nav-link">Trabalhos</Link></li>
-                    <li><Link to="contato" smooth={true} offset={200} duration={500} className="header__nav-link">Contatos</Link></li>
-                </ul>
-            </nav>
+  useEffect(() => {
+    const onScroll = () => setRolou(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-        </header>
-    )
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && setAberto(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <header className={`header ${rolou ? "header--scrolled" : ""}`}>
+      <div className="container header__inner">
+        <a href="#inicio" className="header__logo" onClick={() => setAberto(false)}>
+          <img src={ImgLogo} alt="" width="146" height="70" className="header__logo-img" />
+          <span className="header__logo-text">Santiago Chiniske</span>
+        </a>
+
+        <button
+          className="header__toggle"
+          aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={aberto}
+          aria-controls="menu-principal"
+          onClick={() => setAberto((v) => !v)}
+        >
+          {aberto ? <HiX /> : <HiMenu />}
+        </button>
+
+        <nav id="menu-principal" className={`header__nav ${aberto ? "header__nav--open" : ""}`} aria-label="Menu principal">
+          <ul className="header__nav-ul">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="header__nav-link" onClick={() => setAberto(false)}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
 }
 
 export default Header;

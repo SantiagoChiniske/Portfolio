@@ -1,58 +1,68 @@
-import "./projetos.css"
-import CardProjetos from "../card-projetos/cardprojetos"
-import Projeto1 from "../../assets/trabalho-taina.png"
-import ImgHTML from "../../assets/icon-html.svg"
-import ImgCSS from "../../assets/icon-css.svg"
-import ImgJS from "../../assets/icon-js.svg"
-import ImgReact from "../../assets/icon-react.svg"
-import ImgNext from "../../assets/icon-next.svg"
-import ImgProjetoConstrucao from "../../assets/projeto-construcao.png"
-import ImgUnidos from "../../assets/projeto-unidos.png"
+import { FaGithub } from "react-icons/fa";
+import { HiExternalLink, HiCheck } from "react-icons/hi";
+import { projetos } from "../../data";
+import "./projetos.css";
 
+function Projeto({ p }) {
+  return (
+    <article className={`proj reveal ${p.destaque || p.largo ? "proj--destaque" : ""} ${p.imagem ? "" : "proj--sem-img"}`}>
+      {p.imagem && (
+        <div className="proj__img-wrap">
+          <img src={p.imagem} alt={p.alt} className="proj__img" loading="lazy" />
+        </div>
+      )}
 
+      <div className="proj__corpo">
+        {p.destaque && <span className="proj__badge">Projeto em destaque</span>}
+        <h3 className="proj__titulo">{p.titulo}</h3>
+        <p className="proj__texto">{p.descricao}</p>
 
-function Projetos () {
+        {p.destaques && (
+          <ul className="proj__destaques">
+            {p.destaques.map((d) => (
+              <li key={d}><HiCheck aria-hidden="true" /> {d}</li>
+            ))}
+          </ul>
+        )}
 
-    return(
-        <main className="main__projetos" id="projetos">
-            <h1 className="main__projetos-titulo"><span>Projetos </span></h1>
+        <div className="tags">
+          {p.techs.map((t) => (
+            <span key={t} className="tag">{t}</span>
+          ))}
+        </div>
 
-            <section className="main__projetos-section">
-                <CardProjetos
-                    imagem={Projeto1}
-                    titulo="Portfolio Taina"
-                    texto="Projeto desenvolvido pela Designer Taina e dado a vida por mim."
-                    tech1={ImgReact}
-                    tech3={ImgCSS}
-                    tech2={ImgHTML}
-                    link1="https://portfolio-git-main-rtaina-s-projects.vercel.app/"
-                    link2="https://github.com/Tainaa28/portfolio"
-                    styleButton1="button__link"
-                    styleButton2="button__link"
-                    />
-                    <CardProjetos
-                    imagem={ImgUnidos}
-                    titulo="Projeto Unidos do Brasil"
-                    texto="Projeto desenvolvido para revitalização do Site e criar uma idetidade para uma funerâria atraindo mais clientes para empressa, trazendo assim engajamento para marca."
-                    tech1={ImgNext}
-                    tech2={ImgCSS}
-                    link1={'#'}
-                    link2="https://www.unidosdobrasil.com.br/"
-                    styleButton1="disable"
-                    styleButton2="button__link"
-                    />
-                    <CardProjetos
-                    imagem={ImgProjetoConstrucao}
-                    titulo="Em Construção"
-                    texto="Em breve novos projetos..."
-                    styleButton1="disable"
-                    styleButton2="disable"
-                    />
-                    
-            </section>
-        </main>
-    )
+        <div className="proj__links">
+          {p.deploy && (
+            <a href={p.deploy} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--sm">
+              Ver online <HiExternalLink aria-hidden="true" />
+            </a>
+          )}
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--sm">
+              <FaGithub aria-hidden="true" /> Código
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
 }
 
+function Projetos() {
+  return (
+    <section className="section" id="projetos">
+      <div className="container">
+        <p className="section__eyebrow">O que já construí</p>
+        <h2 className="section__title">Projetos</h2>
 
-export default Projetos
+        <div className="proj__grid">
+          {projetos.map((p) => (
+            <Projeto key={p.titulo} p={p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Projetos;

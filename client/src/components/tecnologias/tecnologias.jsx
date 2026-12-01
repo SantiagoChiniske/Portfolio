@@ -1,85 +1,31 @@
-import "./tecnologias.css"
-import CardTecnologias from "../card-tecnologias/cardtecnologias"
+import { tecnologias } from "../../data";
+import "./tecnologias.css";
 
-import IconHtml from "../../assets/icon-html.svg"
-import IconCss from "../../assets/icon-css.svg"
-import IconJs from "../../assets/icon-js.svg"
-import IconReact from "../../assets/icon-react.svg"
-import IconNext from "../../assets/icon-next.svg"
-import IconFigma from "../../assets/icon-figma.svg"
-import IconSass from "../../assets/icon-sass.svg"
-import IconUbuntu from "../../assets/icon-ubuntu.svg"
-import IconGit from "../../assets/icon-git.svg"
-import IconGitHub from "../../assets/icon-gitbub-default.svg"
+function Tecnologias() {
+  return (
+    <section className="section" id="tecnologias">
+      <div className="container">
+        <p className="section__eyebrow">Minha stack</p>
+        <h2 className="section__title">Tecnologias</h2>
 
-
-
-
-
-function Tecnologias(){
-    return(
-        <main className="main__tecnologias">
-            <h1 className="main__tecnologias-titulo">Tecnologias</h1>
-
-            <section className="section__tecnologias">
-                <CardTecnologias
-                imagem={IconHtml}
-                nome="HTML"
-                alternativo="Logo HTML"
-                />
-                <CardTecnologias
-                imagem={IconCss}
-                nome="CSS"
-                alternativo="Logo CSS"
-                />
-                <CardTecnologias
-                imagem={IconJs}
-                nome="Javascript"
-                alternativo="Logo do Javascript"
-                />
-                <CardTecnologias
-                imagem={IconReact}
-                nome="REACT"
-                alternativo="Logo REACT"
-                />
-                <CardTecnologias
-                imagem={IconNext}
-                nome="Next"
-                alternativo="Logo Next"
-                />
-
-            </section>
-            <section className="section__tecnologias">
-                
-                <CardTecnologias
-                imagem={IconFigma}
-                nome="Figma"
-                alternativo="Logo Figma"
-                />
-                <CardTecnologias
-                imagem={IconSass}
-                nome="Sass"
-                alternativo="Logo Sass"
-                />
-                <CardTecnologias
-                imagem={IconUbuntu}
-                nome="Ubuntu"
-                alternativo="Logo Ubuntu"
-                />
-                 <CardTecnologias
-                imagem={IconGit}
-                nome="Git"
-                alternativo="Logo Git"
-                />
-                <CardTecnologias
-                imagem={IconGitHub}
-                nome="GitHub"
-                alternativo="Logo GitHub"
-                />
-               
-            </section>
-        </main>
-    )
+        <div className="tec__grid">
+          {tecnologias.map((g) => (
+            <article key={g.grupo} className="tec__grupo reveal">
+              <h3 className="tec__grupo-titulo">{g.grupo}</h3>
+              <ul className="tec__lista">
+                {g.itens.map(({ nome, Icon, cor }) => (
+                  <li key={nome} className="tec__item" style={{ "--cor": cor }}>
+                    <Icon aria-hidden="true" className="tec__icon" />
+                    {nome}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default Tecnologias
+export default Tecnologias;
